@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Achados Inteligente | Ofertas do Mercado Livre</title>
+<meta name="description" content="Achados, ofertas e produtos úteis do Mercado Livre em um só lugar.">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,Helvetica,sans-serif;background:#f5f5f5;color:#222}
+header{background:#ffe600;padding:24px 16px 28px;text-align:center}
+.logo{font-size:28px;font-weight:900}
+.tagline{margin-top:6px;font-size:14px}
+.container{max-width:1050px;margin:auto;padding:18px 14px 40px}
+.search{width:100%;padding:14px 16px;border:1px solid #ddd;border-radius:12px;font-size:16px;margin-bottom:18px}
+.categories{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px}
+.categories button{white-space:nowrap;border:0;background:#fff;padding:10px 14px;border-radius:20px;box-shadow:0 1px 5px #ddd;cursor:pointer}
+.categories button.active{background:#222;color:#fff}
+h2{margin:24px 0 14px;font-size:22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}
+.card{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 2px 8px #ddd;display:flex;flex-direction:column}
+.card img{width:100%;height:180px;object-fit:cover;background:#eee}
+.card-content{padding:13px;display:flex;flex-direction:column;gap:8px;flex:1}
+.badge{display:inline-block;background:#16a34a;color:white;font-size:12px;font-weight:bold;padding:5px 8px;border-radius:6px;align-self:flex-start}
+.card h3{font-size:16px;line-height:1.25}
+.old{text-decoration:line-through;color:#888;font-size:13px}
+.price{font-size:22px;font-weight:900}
+.button{display:block;text-align:center;text-decoration:none;background:#3483fa;color:#fff;padding:12px;border-radius:9px;font-weight:bold;margin-top:auto}
+.button:hover{filter:brightness(.95)}
+.notice{background:#fff;border-radius:12px;padding:14px;margin-top:24px;font-size:12px;color:#666}
+footer{text-align:center;padding:25px 15px;color:#777;font-size:12px}
+@media(max-width:480px){.grid{grid-template-columns:repeat(2,1fr);gap:10px}.card img{height:145px}.card-content{padding:10px}.card h3{font-size:14px}.price{font-size:18px}.button{font-size:13px;padding:10px}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">🛒 ACHADOS INTELIGENTE</div>
+  <div class="tagline">Os melhores achados e ofertas em um só lugar!</div>
+</header>
+
+<main class="container">
+  <input id="search" class="search" type="search" placeholder="🔎 Procurar produto...">
+
+  <div class="categories">
+    <button class="active" data-cat="Todos">Todos</button>
+    <button data-cat="Ofertas">🔥 Ofertas</button>
+    <button data-cat="Tecnologia">📱 Tecnologia</button>
+    <button data-cat="Casa">🏠 Casa</button>
+    <button data-cat="Ferramentas">🔧 Ferramentas</button>
+    <button data-cat="Ate50">💰 Até R$50</button>
+  </div>
+
+  <h2>🔥 Ofertas do dia</h2>
+  <section id="products" class="grid"></section>
+
+  <div class="notice">
+    <strong>Transparência:</strong> alguns links desta página são links de afiliado.
+    Podemos receber uma comissão pelas compras realizadas através deles, sem custo adicional para você.
+  </div>
+</main>
+
+<footer>
+  Achados Inteligente © 2026<br>
+  Preços e disponibilidade podem mudar no Mercado Livre.
+</footer>
+
+<script>
+/*
+  COMO EDITAR:
+  1. Procure a lista "products" abaixo.
+  2. Troque nome, preço, preço antigo e imagem.
+  3. No campo "link", cole SEU LINK DE AFILIADO.
+*/
+
+const products = [
+  {
+    name: "Fone Bluetooth Sem Fio",
+    price: "39,90",
+    old: "79,90",
+    category: ["Ofertas","Tecnologia","Ate50"],
+    image: "https://placehold.co/600x500?text=Fone+Bluetooth",
+    link: "COLE_SEU_LINK_DE_AFILIADO_AQUI",
+    discount: "50% OFF"
+  },
+  {
+    name: "Kit de Ferramentas",
+    price: "89,90",
+    old: "149,90",
+    category: ["Ofertas","Ferramentas"],
+    image: "https://placehold.co/600x500?text=Kit+Ferramentas",
+    link: "COLE_SEU_LINK_DE_AFILIADO_AQUI",
+    discount: "40% OFF"
+  },
+  {
+    name: "Organizador Multiuso",
+    price: "29,90",
+    old: "49,90",
+    category: ["Casa","Ate50"],
+    image: "https://placehold.co/600x500?text=Organizador",
+    link: "COLE_SEU_LINK_DE_AFILIADO_AQUI",
+    discount: "40% OFF"
+  },
+  {
+    name: "Carregador USB",
+    price: "24,90",
+    old: "39,90",
+    category: ["Tecnologia","Ate50"],
+    image: "https://placehold.co/600x500?text=Carregador+USB",
+    link: "COLE_SEU_LINK_DE_AFILIADO_AQUI",
+    discount: "38% OFF"
+  },
+  {
+    name: "Air Fryer",
+    price: "299,90",
+    old: "399,90",
+    category: ["Ofertas","Casa"],
+    image: "https://placehold.co/600x500?text=Air+Fryer",
+    link: "COLE_SEU_LINK_DE_AFILIADO_AQUI",
+    discount: "25% OFF"
+  },
+  {
+    name: "Suporte para Celular",
+    price: "19,90",
+    old: "34,90",
+    category: ["Tecnologia","Ate50"],
+    image: "https://placehold.co/600x500?text=Suporte+Celular",
+    link: "COLE_SEU_LINK_DE_AFILIADO_AQUI",
+    discount: "43% OFF"
+  }
+];
+
+const productsEl = document.getElementById("products");
+const searchEl = document.getElementById("search");
+let currentCat = "Todos";
+
+function render(){
+  const term = searchEl.value.toLowerCase().trim();
+  const filtered = products.filter(p => {
+    const catOK = currentCat === "Todos" || p.category.includes(currentCat);
+    const textOK = p.name.toLowerCase().includes(term);
+    return catOK && textOK;
+  });
+
+  productsEl.innerHTML = filtered.length ? filtered.map(p => `
+    <article class="card">
+      <img src="${p.image}" alt="${p.name}" loading="lazy">
+      <div class="card-content">
+        <span class="badge">${p.discount}</span>
+        <h3>${p.name}</h3>
+        <div class="old">R$ ${p.old}</div>
+        <div class="price">R$ ${p.price}</div>
+        <a class="button" href="${p.link}" target="_blank" rel="noopener noreferrer">VER OFERTA</a>
+      </div>
+    </article>
+  `).join("") : "<p>Nenhum produto encontrado.</p>";
+}
+
+document.querySelectorAll(".categories button").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".categories button").forEach(b=>b.classList.remove("active"));
+    btn.classList.add("active");
+    currentCat = btn.dataset.cat;
+    render();
+  });
+});
+
+searchEl.addEventListener("input", render);
+render();
+</script>
+</body>
+</html>
